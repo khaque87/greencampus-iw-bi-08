@@ -1,6 +1,6 @@
 
 from django import forms
-from .models import Iniciativa
+from .models import Iniciativa, Comentario
 
 
 class IniciativaForm(forms.ModelForm):
@@ -19,3 +19,11 @@ class IniciativaForm(forms.ModelForm):
            "fecha_inicio": forms.DateInput(format="%Y-%m-%d", attrs={"type": "date"}),
             "descripcion": forms.Textarea(attrs={"rows": 4}),
         }
+
+class ComentarioForm(forms.ModelForm):
+
+    class Meta:
+        model = Comentario
+        fields = ["autor", "texto"]
+        labels = {"autor": "Tu nombre", "texto": "Comentario"}
+        widgets = {"texto": forms.Textarea(attrs={"rows": 3})}

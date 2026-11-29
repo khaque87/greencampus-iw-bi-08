@@ -35,5 +35,26 @@
       {% endfor %}
     </ul>
   </div>
+  <section class="comentarios">
+  <h2>Comentarios ({{ iniciativa.comentarios.count }})</h2>
+
+  {% for c in iniciativa.comentarios.all %}
+    <article class="tarjeta comentario">
+      <p><strong>{{ c.autor }}</strong> · {{ c.fecha|date:"d/m/Y H:i" }}</p>
+      <p>{{ c.texto|linebreaksbr }}</p>
+    </article>
+  {% empty %}
+    <p class="mensaje-vacio">Todavía no hay comentarios. ¡Sé el primero!</p>
+  {% endfor %}
+
+  <h3>Deja tu comentario</h3>
+  <div class="tarjeta formulario">
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit" class="boton">Comentar</button>
+    </form>
+  </div>
+</section>
 </div>
 {% endblock %}
