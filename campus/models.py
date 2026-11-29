@@ -81,3 +81,21 @@ class Iniciativa(models.Model):
 
     def __str__(self):
         return self.titulo
+
+class Comentario(models.Model):
+    iniciativa = models.ForeignKey(
+        Iniciativa,
+        on_delete=models.CASCADE,
+        related_name="comentarios",
+    )
+    autor = models.CharField(max_length=100)
+    texto = models.TextField(max_length=1000)
+    fecha = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        verbose_name = "Comentario"
+        verbose_name_plural = "Comentarios"
+        ordering = ["-fecha"]
+
+    def __str__(self):
+        return f"{self.autor} en {self.iniciativa}"

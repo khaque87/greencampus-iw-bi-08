@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import ODS, Organizacion, Iniciativa
+from .models import ODS, Organizacion, Iniciativa, Comentario
 
 
 @admin.register(ODS)
@@ -28,3 +28,9 @@ class IniciativaAdmin(admin.ModelAdmin):
     )
     filter_horizontal = ("organizaciones",)
     date_hierarchy = "fecha_inicio"
+
+@admin.register(Comentario)
+class ComentarioAdmin(admin.ModelAdmin):
+    list_display = ("autor", "iniciativa", "fecha")
+    list_filter = ("iniciativa", "fecha")
+    search_fields = ("autor", "texto", "iniciativa__titulo")

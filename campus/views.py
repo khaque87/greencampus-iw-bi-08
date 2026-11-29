@@ -1,6 +1,6 @@
 from django.views.generic import DetailView, ListView, TemplateView
 from django.shortcuts import render, redirect
-from .forms import IniciativaForm
+from .forms import IniciativaForm, ComentarioForm
 from .models import ODS, Iniciativa, Organizacion
 
 
@@ -35,6 +35,22 @@ class IniciativaDetailView(DetailView):
     model = Iniciativa
     template_name = "campus/iniciativa_detail.html"
     context_object_name = "iniciativa"
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context.setdefault("form", ComentarioForm())
+        return context
+
+    def post(self, request, *args, **kwargs):
+        self.object = self.get_object()
+        form = ComentarioForm(request.POST)
+        if form.is_valid():
+            comentario = form.save(commit=False)
+            comentario.iniciativa = self.object
+            comentario.save()
+            return redirect("campus:iniciativa_detail", pk=self.object.pk)
+        context = self.get_context_data(object=self.object, form=form)
+        return self.render_to_response(context)
 
 
 class ODSListView(ListView):

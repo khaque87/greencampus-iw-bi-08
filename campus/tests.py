@@ -1,7 +1,7 @@
 from django.test import TestCase
 from datetime import date
 from django.urls import reverse
-from .models import ODS, Iniciativa, Organizacion
+from .models import ODS, Iniciativa, Organizacion, Comentario
 
 # Create your tests here.
 
@@ -66,3 +66,27 @@ class IniciativaYPortadaTests(TestCase):
         respuesta = self.client.get(reverse("campus:iniciativa_detail", args=[iniciativa.pk]))
         self.assertContains(respuesta, "Acción por el clima")
         self.assertContains(respuesta, "Universidad de Deusto")
+
+class ComentarioTests(TestCase):
+    def setUp(self):
+        ods = ODS.objects.create(numero=13, nombre="Acción por el clima", descripcion="...")
+        self.iniciativa = Iniciativa.objects.create(
+            titulo="Huerto", descripcion="...", fecha_inicio=date(2026, 9, 1), ods=ods
+        )
+        self.url = reverse("campus:iniciativa_detail", args=[self.iniciativa.pk])
+
+    def test_comentario_valido_se_guarda_y_se_muestra(self):
+        respuesta = self.client.post(self.url, {"autor": "Ana", "texto": "¡Genial!"})
+        self.assertRedirects(respuesta, self.url)
+        self.assertEqual(self.iniciativa.comentarios.count(), 1)
+        self.assertContains(self.client.get(self.url), "¡Genial!")
+
+    def test_comentario_invalido_no_se_guarda(self):
+        respuesta = self.client.post(self.url, {"autor": "", "texto": ""})
+        self.assertEqual(respuesta.status_code, 200)
+        self.assertEqual(Comentario.objects.count(), 0)
+
+    def test_comentario_en_iniciativa_inexistente_da_404(self):
+        url = reverse("campus:iniciativa_detail", args=[9999])
+        respuesta = self.client.post(url, {"autor": "Ana", "texto": "Hola"})
+        self.assertEqual(respuesta.status_code, 404)
