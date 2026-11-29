@@ -117,10 +117,11 @@ Kazi se encargó de la sección de organizaciones (vistas `OrganizacionListView`
 
 Registro de uso de IA:
 
-He utilizado Claude (Anthropic) como asistente en tres ámbitos:
+He utilizado Claude (Anthropic) como asistente en cuatro ámbitos:
 
 - **Planificación y estructura inicial:** elaboró el plan de trabajo y el reparto de tareas, y generó el esqueleto inicial de la aplicación.
 - **Desarrollo:** generó el código de la sección de organizaciones.
 - **Revisión e integración:** me ayudó a revisar las contribuciones del grupo y a resolver conflictos entre ramas.
+- **Despliegue en Render (E4):** generó la configuración (`settings.py`, `requirements.txt`, `build.sh`), me guió paso a paso en la publicación y revisó los PR de la agenda Vue y de los formularios antes de fusionarlos.
 
 Por mi parte, coordiné el reparto de tareas, creé el repositorio, ejecuté el proyecto y las pruebas en local y gestioné la integración en `main`.
