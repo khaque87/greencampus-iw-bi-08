@@ -109,7 +109,7 @@ Trabajo Manual: La lógica de las vistas, la herencia de las plantillas y la val
 
 Asistencia IA (Apoyo puntual): Utilicé la IA como diccionario técnico para confirmar la sintaxis exacta de importación de las vistas genéricas en Python y consultar los comandos de seguridad para realizar un Update from main en GitHub Desktop sin sobrescribir código ajeno.
 
-### Tarea T1.8 - Organizaciones y Coordinación (Rol I1: Kazi)
+### Tarea T1.8 - Organizaciones y Coordinación (Rol T1: Kazi)
 
 Implementación Técnica:
 
@@ -117,11 +117,9 @@ Kazi se encargó de la sección de organizaciones (vistas `OrganizacionListView`
 
 Registro de uso de IA:
 
-He utilizado Claude (Anthropic) como asistente en cuatro ámbitos:
+He utilizado Claude (Anthropic) como asistente en dos ámbitos:
 
-- **Planificación y estructura inicial:** elaboró el plan de trabajo y el reparto de tareas, y generó el esqueleto inicial de la aplicación.
-- **Desarrollo:** generó el código de la sección de organizaciones.
-- **Revisión e integración:** me ayudó a revisar las contribuciones del grupo y a resolver conflictos entre ramas.
-- **Despliegue en Render (E4):** generó la configuración (`settings.py`, `requirements.txt`, `build.sh`), me guió paso a paso en la publicación y revisó los PR de la agenda Vue y de los formularios antes de fusionarlos.
+- **Revisión e integración:** me ayudó a resolver conflictos entre ramas durante la integración de las contribuciones del grupo.
+- **Despliegue en Render (E4):** generó la configuración necesaria para el despliegue (`settings.py`, `requirements.txt` y `build.sh`) y me guió paso a paso en la publicación.
 
-Por mi parte, coordiné el reparto de tareas, creé el repositorio, ejecuté el proyecto y las pruebas en local y gestioné la integración en `main`.
+Por mi parte, elaboré el plan de trabajo, coordiné el reparto de tareas, creé el repositorio y desarrollé la sección de organizaciones con sus plantillas y pruebas. También ejecuté el proyecto y las pruebas en local, revisé las contribuciones del grupo y gestioné la integración en `main`.
